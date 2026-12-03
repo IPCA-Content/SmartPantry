@@ -1,4 +1,7 @@
-﻿using System.Text;
+﻿using SmartPantry.Models.Interfaces;
+using SmartPantry.Models.Services;
+using SmartPantry.ViewModels;
+using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -23,6 +26,9 @@ namespace SmartPantry
         /// </summary>
         public MainWindow()
         {
+            IUserRepository userRepository = new JsonUserRepository();
+            MainViewModel mainViewModel = new (userRepository);
+            DataContext = mainViewModel;
             InitializeComponent();
         }
 

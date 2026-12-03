@@ -1,9 +1,10 @@
 ﻿using CommunityToolkit.Mvvm.Input;
+using SmartPantry.Models.Interfaces;
 using SmartPantry.ViewModels.Common;
+using SmartPantry.Views;
+using System.Linq;
 using System.Windows;
 using System.Windows.Input;
-using System.Linq;
-using SmartPantry.Views;
 
 namespace SmartPantry.ViewModels
 {
@@ -29,10 +30,8 @@ namespace SmartPantry.ViewModels
         /// <summary>
         /// Initializes the login state and command.
         /// </summary>
-        public LoginViewModel()
+        public LoginViewModel(IUserRepository userRepository): base(userRepository)
         {
-            _username = "Gil Vicente";
-
             LoginCommand = new RelayCommand(Login);
             RegisterCommand = new RelayCommand(Register);
         }

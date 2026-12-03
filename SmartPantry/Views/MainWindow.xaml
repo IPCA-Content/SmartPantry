@@ -7,6 +7,11 @@
         mc:Ignorable="d"
         Title="MainWindow" Height="450" Width="800">
     <Grid>
-
+        <DataGrid Name="dtUsers" ItemsSource="{Binding GridListUsers}" AutoGenerateColumns="False" >
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Username"  Binding="{Binding Username}"/>
+                <DataGridTextColumn Header="CreatedAt" Binding="{Binding CreatedAt}" />
+            </DataGrid.Columns>
+        </DataGrid>
     </Grid>
 </Window>

@@ -8,6 +8,8 @@ namespace SmartPantry
     /// </summary>
     public partial class App : Application
     {
+        // DI singleton
+
         #region Startup
 
         /// <summary>
@@ -17,9 +19,19 @@ namespace SmartPantry
         /// <param name="e">The startup event data.</param>
         protected void ApplicationStart(object sender, StartupEventArgs e)
         {
+#if !DEBUG
+
             LoginWindow loginWindow = new();
             loginWindow.WindowStartupLocation = WindowStartupLocation.CenterScreen;
-            loginWindow.ShowDialog();
+            loginWindow.Show();
+
+#else
+
+            MainWindow mainWindow = new ();
+            mainWindow.WindowStartupLocation = WindowStartupLocation.CenterScreen;
+            mainWindow.Show();
+#endif
+
         }
 
         #endregion

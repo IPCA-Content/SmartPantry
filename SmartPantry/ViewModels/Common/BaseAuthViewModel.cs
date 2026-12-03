@@ -1,4 +1,7 @@
-﻿using SmartPantry.ViewModels.Services;
+﻿using SmartPantry.Models.Interfaces;
+using SmartPantry.Models.Repositories;
+using SmartPantry.Models.Services;
+using SmartPantry.ViewModels.Services;
 using SmartPantry.Views;
 using System.Windows;
 
@@ -10,6 +13,8 @@ namespace SmartPantry.ViewModels.Common
     internal abstract class BaseAuthViewModel : BaseViewModel
     {
         #region Fields
+
+        private IUserRepository _userRepository;
 
         protected string _username = string.Empty;
 
@@ -65,6 +70,13 @@ namespace SmartPantry.ViewModels.Common
 
         #endregion
 
+        #region Constructor
+        protected BaseAuthViewModel(IUserRepository userRepository)
+        {
+            _userRepository = userRepository;
+        }
+        #endregion
+
 
         #region Methods
 
@@ -73,6 +85,15 @@ namespace SmartPantry.ViewModels.Common
         /// </summary>
         protected void Login()
         {
+            AuthService authService = new(_userRepository);
+            bool result = authService.Exists(_username, _password);
+
+            if (!result)
+            {
+                MessageBox.Show("Login failed. Please check your username and password and try again.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+
             Window? loginWindow = Application.Current.Windows.OfType<LoginWindow>().FirstOrDefault();
 
             MainWindow mainWindow = new()
@@ -105,7 +126,7 @@ namespace SmartPantry.ViewModels.Common
         /// </summary>
         protected void RegisterLogin()
         {
-            AuthService authService = new();
+            AuthService authService = new(_userRepository);
             bool result = authService.Register(_username, _password, _password_repeat);
 
             if (!result)
