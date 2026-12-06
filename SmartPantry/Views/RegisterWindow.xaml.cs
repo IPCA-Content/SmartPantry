@@ -1,6 +1,8 @@
-﻿using SmartPantry.Models.Interfaces;
+﻿using Microsoft.Extensions.DependencyInjection;
+using SmartPantry.Models.Interfaces;
 using SmartPantry.Models.Services;
 using SmartPantry.ViewModels;
+using SmartPantry.ViewModels.Services;
 using System.Windows;
 
 namespace SmartPantry.Views
@@ -17,9 +19,7 @@ namespace SmartPantry.Views
         /// </summary>
         public RegisterWindow()
         {
-            IUserRepository userRepository = new JsonUserRepository();
-            RegisterViewModel registerViewModel = new(userRepository);
-            DataContext = registerViewModel;
+            DataContext = App.ServiceProvider.GetRequiredService<RegisterViewModel>();
             InitializeComponent();
         }
 

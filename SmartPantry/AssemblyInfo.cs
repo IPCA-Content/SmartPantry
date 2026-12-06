@@ -1,5 +1,8 @@
 using System.Windows;
 
+// Declares assembly-wide compatibility and WPF resource lookup metadata.
+#region Assembly Metadata
+
 [assembly: CLSCompliant(true)]
 
 [assembly: ThemeInfo(
@@ -10,3 +13,5 @@ using System.Windows;
                                                 //(used if a resource is not found in the page,
                                                 // app, or any theme specific resource dictionaries)
 )]
+
+#endregion

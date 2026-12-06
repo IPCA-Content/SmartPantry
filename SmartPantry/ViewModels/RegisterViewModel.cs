@@ -13,12 +13,12 @@ namespace SmartPantry.ViewModels
         #region Properties
 
         /// <summary>
-        /// Gets the command that opens the main window.
+        /// Gets the command used to return to the login window.
         /// </summary>
         public ICommand? LoginCommand { get; }
 
         /// <summary>
-        /// Gets the command that opens the windows.
+        /// Gets the command that submits the registration details.
         /// </summary>
         public ICommand? RegisterCommand { get; }
 
@@ -27,9 +27,9 @@ namespace SmartPantry.ViewModels
         #region Constructors
 
         /// <summary>
-        /// Initializes the login state and command.
+        /// Initializes the registration state and command.
         /// </summary>
-        public RegisterViewModel(IUserRepository userRepository): base(userRepository)
+        public RegisterViewModel(IAuthService authService): base(authService)
         {
             RegisterCommand = new RelayCommand(RegisterLogin);
         }

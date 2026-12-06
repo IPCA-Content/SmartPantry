@@ -8,13 +8,13 @@ using System.Windows;
 namespace SmartPantry.ViewModels.Common
 {
     /// <summary>
-    /// Provides property change notifications for view models.
+    /// Shares authentication state and actions between login and registration view models.
     /// </summary>
     internal abstract class BaseAuthViewModel : BaseViewModel
     {
         #region Fields
 
-        private IUserRepository _userRepository;
+        private IAuthService _authService;
 
         protected string _username = string.Empty;
 
@@ -41,7 +41,7 @@ namespace SmartPantry.ViewModels.Common
         }
 
         /// <summary>
-        /// Gets or sets the username entered for login.
+        /// Gets or sets the password entered by the user.
         /// </summary>
         public string Password
         {
@@ -55,7 +55,7 @@ namespace SmartPantry.ViewModels.Common
         }
 
         /// <summary>
-        /// Gets or sets the username entered for login.
+        /// Gets or sets the repeated password entered during registration.
         /// </summary>
         public string PasswordRepeat
         {
@@ -70,11 +70,16 @@ namespace SmartPantry.ViewModels.Common
 
         #endregion
 
-        #region Constructor
-        protected BaseAuthViewModel(IUserRepository userRepository)
+        #region Constructors
+
+        /// <summary>
+        /// Initializes shared authentication state with its service dependency.
+        /// </summary>
+        protected BaseAuthViewModel(IAuthService authService)
         {
-            _userRepository = userRepository;
+            _authService = authService;
         }
+
         #endregion
 
 
@@ -85,8 +90,7 @@ namespace SmartPantry.ViewModels.Common
         /// </summary>
         protected void Login()
         {
-            AuthService authService = new(_userRepository);
-            bool result = authService.Exists(_username, _password);
+            bool result = _authService.Exists(_username, _password);
 
             if (!result)
             {
@@ -122,12 +126,11 @@ namespace SmartPantry.ViewModels.Common
         }
 
         /// <summary>
-        /// Opens the registration window and closes the login window if it is open.
+        /// Registers the entered credentials and returns to login after success.
         /// </summary>
         protected void RegisterLogin()
         {
-            AuthService authService = new(_userRepository);
-            bool result = authService.Register(_username, _password, _password_repeat);
+            bool result = _authService.Register(_username, _password, _password_repeat);
 
             if (!result)
             {

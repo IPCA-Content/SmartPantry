@@ -21,6 +21,9 @@ namespace SmartPantry.ViewModels
         /// </summary>
         public ICommand LoginCommand { get; }
 
+        /// <summary>
+        /// Gets the command that opens the registration window.
+        /// </summary>
         public ICommand RegisterCommand { get; }
 
         #endregion
@@ -30,7 +33,7 @@ namespace SmartPantry.ViewModels
         /// <summary>
         /// Initializes the login state and command.
         /// </summary>
-        public LoginViewModel(IUserRepository userRepository): base(userRepository)
+        public LoginViewModel(IAuthService authService): base(authService)
         {
             LoginCommand = new RelayCommand(Login);
             RegisterCommand = new RelayCommand(Register);

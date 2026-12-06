@@ -1,9 +1,5 @@
 ﻿using SmartPantry.Models.Entities;
-using SmartPantry.Models.Interfaces;
-using SmartPantry.Models.Repositories;
-using SmartPantry.Models.Services;
 using SmartPantry.ViewModels.Common;
-using SmartPantry.ViewModels.Services;
 using System.Collections.ObjectModel;
 
 namespace SmartPantry.ViewModels
@@ -13,12 +9,25 @@ namespace SmartPantry.ViewModels
     /// </summary>
     internal class MainViewModel: BaseViewModel
     {
+        #region Properties
+
+        /// <summary>
+        /// Gets or sets the users displayed by the main window.
+        /// </summary>
         public ObservableCollection<User> GridListUsers { get; set; }
 
-        public MainViewModel(IUserRepository userRepository)
+        #endregion
+
+        #region Constructors
+
+        /// <summary>
+        /// Loads the initial user list through the authentication service.
+        /// </summary>
+        public MainViewModel(IAuthService authService)
         {
-            AuthService authService = new (userRepository);
             GridListUsers = authService.ListUsers();
         }
+
+        #endregion
     }
 }

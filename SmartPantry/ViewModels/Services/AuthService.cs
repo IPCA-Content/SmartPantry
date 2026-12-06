@@ -7,15 +7,34 @@ using System.Collections.ObjectModel;
 
 namespace SmartPantry.ViewModels.Services
 {
+    /// <summary>
+    /// Implements account operations using the configured user repository.
+    /// </summary>
     class AuthService : IAuthService
     {
+        #region Fields
+
         private IUserRepository _userRepository;
 
+        #endregion
+
+        #region Constructors
+
+        /// <summary>
+        /// Creates the authentication service with its user-data dependency.
+        /// </summary>
         public AuthService(IUserRepository userRepository)
         {
             _userRepository = userRepository;
         }
 
+        #endregion
+
+        #region IAuthService Members
+
+        /// <summary>
+        /// Returns repository users in a collection suitable for data binding.
+        /// </summary>
         public ObservableCollection<User> ListUsers()
         {
             // UserService userService = new();
@@ -23,6 +42,9 @@ namespace SmartPantry.ViewModels.Services
             // add additional logic to filter or manipulate the list if needed
         }
 
+        /// <summary>
+        /// Validates the registration fields and creates the user account.
+        /// </summary>
         public bool Register(string username, string password, string repeatPassword)
         {
             if (string.IsNullOrEmpty(username) || string.IsNullOrEmpty(password) || string.IsNullOrEmpty(repeatPassword))
@@ -40,6 +62,9 @@ namespace SmartPantry.ViewModels.Services
             return _userRepository.CreateUser(username, password);
         }
 
+        /// <summary>
+        /// Checks whether the repository contains the supplied credentials.
+        /// </summary>
         public bool Exists(string username, string password)
         {
             if (string.IsNullOrEmpty(username) || string.IsNullOrEmpty(password))
@@ -62,5 +87,7 @@ namespace SmartPantry.ViewModels.Services
             //return user != null;
             return false;
         }
+
+        #endregion
     }
 }
